@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-GitHub Actions commits to this repo on a schedule. The messages are generated at random and the commit history is not hand-written work.
+I set up GitHub Actions to commit to this repo on a schedule. The messages are generated at random and the commit history is not my hand-written work.
 
 <p align="center">
   <picture>
@@ -29,3 +29,10 @@ GitHub Actions commits to this repo on a schedule. The messages are generated at
 | [`scripts/commit-strategy.sh`](scripts/commit-strategy.sh) | Picks a random commit message and decides whether to commit today |
 | [`.commitrc`](.commitrc) | Commit frequency and message vocabulary |
 | `.activity.log` | The file that changes |
+
+---
+
+<p align="center">
+  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>.<br>
+  <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
+</p>
