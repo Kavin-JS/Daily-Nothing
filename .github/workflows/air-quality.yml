@@ -25,7 +25,7 @@ jobs:
             echo "No new readings."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
           git commit -m "data: Chennai air quality up to $(tail -n 1 data/chennai.csv | cut -d, -f1)"
           git push

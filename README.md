@@ -11,7 +11,7 @@ This repo used to make random empty commits. Now it does one small useful thing:
   </picture>
 </p>
 
-GitHub Actions runs the script once a day and commits only when there is a new reading. If a run is missed, the next one fills the gap.
+GitHub Actions runs the script once a day and commits only when there is a new reading. If a run is missed, the next one fills the gap. These daily commits are automated, even though they carry my name.
 
 The numbers are model estimates for the area around central Chennai, not readings from a monitoring station.
 
