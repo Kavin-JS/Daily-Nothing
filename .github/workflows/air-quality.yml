@@ -1,0 +1,31 @@
+name: Daily air quality
+
+on:
+  schedule:
+    - cron: "37 1 * * *" # 07:07 IST; off the hour, when GitHub delays schedules less
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: air-quality
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/update.py --check
+      - run: python3 scripts/update.py
+      - name: Commit new readings
+        run: |
+          git add data README.md
+          if git diff --cached --quiet; then
+            echo "No new readings."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: Chennai air quality up to $(tail -n 1 data/chennai.csv | cut -d, -f1)"
+          git push
