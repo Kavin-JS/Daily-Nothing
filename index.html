@@ -63,7 +63,7 @@ footer{background:var(--sand);color:var(--navy);padding:70px 0}footer .num{font-
 <div class="ends"><span id="from">1 October 2026</span><span id="to">31 December 2026</span></div>
 <p>Dark bars are PM2.5, pale bars are PM10. Dashed line: India's 24-hour PM2.5 limit, 60 µg/m³. Tap a bar to select that day.</p>
 <p id="src">The copy of the data saved when this page was built.</p></div></section>
-<section class="how"><div class="wrap"><h2>One small useful thing</h2>
+<section class="how"><div class="wrap"><h2>What it logs</h2>
 <p class="lead">This repo used to make random empty commits. Now it does one small useful thing: every morning it logs the previous day's average air quality in Chennai.</p>
 <p class="note">The numbers are model estimates for the area around central Chennai, not readings from a monitoring station. The daily commits are automated, even though they carry my name.</p>
 <div class="steps"><div><h3>Schedule</h3><p>GitHub Actions runs the script once a day, scheduled for 07:07 IST. It commits only when there is a new reading.</p></div><div><h3>Average</h3><p>Hourly PM2.5 and PM10 are averaged by day. Only days with all 24 hours of both readings count.</p></div><div><h3>Gaps</h3><p>Each run asks for the past 92 days, so a missed run is filled by the next one. Days already logged are never rewritten.</p></div><div><h3>Draw</h3><p>The same standard-library script redraws the light and dark charts and the latest line in the README.</p></div><div><h3>Check</h3><p><code>--check</code> tests the averaging and chart code before every run.</p></div></div></div></section>
