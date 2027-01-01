@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Nothing · Kavin J S</title>
+<meta name="description" content="A daily log of Chennai&#x27;s PM2.5 and PM10, by a GitHub Actions job.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{--paper:#e8eee9;--ink:#12322c;--accent:#d9572b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:450 19px/1.5 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+:root{--f:14px;--r:22px;--m:clamp(20px,3.4vw,54px);--mono:"Geist Mono",ui-monospace,monospace}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.light{--bg:var(--paper);--fg:var(--ink)}.dark{--bg:var(--ink);--fg:var(--paper)}
+.sec,.poster{background:var(--bg);color:var(--fg)}
+.sec{position:relative;padding:calc(var(--f) + var(--m) + 20px) calc(var(--f) + var(--m)) 90px}
+.bezel{position:fixed;inset:var(--f);border-radius:var(--r);box-shadow:0 0 0 200vmax var(--ink),inset 0 0 0 1.5px #8884;pointer-events:none;z-index:20}
+.mono{font:600 14px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.03em}
+.giant{font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:.85;display:block;white-space:nowrap;width:max-content}
+h2.giant{margin-bottom:6vh}
+h3{font-size:26px;font-weight:900;font-stretch:80%;text-transform:uppercase;line-height:1.05;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--fg);text-decoration:none;background:none;color:var(--fg);font:inherit;cursor:pointer}
+.pill.solid,.pill[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.poster{min-height:100svh;position:relative;overflow:hidden;display:grid}
+.ink{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:calc(var(--f) + 110px) 16px 120px}
+.ink.b{background:var(--fg);color:var(--bg);clip-path:circle(var(--d,0px) at 50% 45%);z-index:1}
+.ink svg{width:min(52svh,80vw);height:auto;fill:currentColor}
+.ink .giant{text-align:center}
+.corner{position:absolute;z-index:2;mix-blend-mode:difference;color:#fff}
+.tl{top:calc(var(--f) + var(--m));left:calc(var(--f) + var(--m));max-width:45%}
+.tr{top:calc(var(--f) + var(--m));right:calc(var(--f) + var(--m));text-align:right;max-width:45%}
+.bl{bottom:calc(var(--f) + 24px);left:calc(var(--f) + var(--m));right:calc(var(--f) + var(--m));text-align:center}
+.lead{font-size:clamp(23px,2.6vw,36px);line-height:1.3;max-width:32ch}
+.note{max-width:62ch;margin-top:18px}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:1fr 2fr;gap:6px 24px;padding:16px 4px;border-top:2px solid var(--fg)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin:0 0 36px}
+.nums b{display:block;font-size:clamp(38px,5vw,68px);font-weight:900;font-stretch:75%;line-height:1}
+pre{font:500 15px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid var(--fg);border-radius:18px;padding:20px;max-width:760px}
+@media(max-width:760px){:root{--f:6px;--r:16px}body{font-size:17px}.list li{grid-template-columns:1fr}.tl,.tr{max-width:42%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#chart{width:100%;height:clamp(240px,40vw,420px);fill:var(--fg)}#chart rect.hit{fill:transparent}#chart rect.on{fill:var(--accent)}#chart line{stroke:var(--fg);stroke-width:2;vector-effect:non-scaling-stroke}.ends{display:flex;justify-content:space-between}#pick{min-height:42px}
+</style>
+</head>
+<body>
+<div class="bezel" aria-hidden="true"></div>
+<header class="poster light" id="top">
+<div class="ink a"><svg viewBox="-20 -20 640 640" role="img" aria-label="One dot for each logged day, further out and bigger when PM2.5 was higher"><circle cx="300" cy="300" r="100" fill="#d9572b"/><circle cx="300" cy="300" r="322" fill="none" stroke="currentColor" stroke-dasharray="3 9"/><circle cx="300.0" cy="79.8" r="7.7"/><circle cx="314.9" cy="82.8" r="7.6"/><circle cx="329.2" cy="87.5" r="7.4"/><circle cx="337.5" cy="119.8" r="5.8"/><circle cx="349.1" cy="124.9" r="5.7"/><circle cx="358.1" cy="136.5" r="5.3"/><circle cx="367.5" cy="144.7" r="5.1"/><circle cx="379.4" cy="146.8" r="5.2"/><circle cx="397.8" cy="139.2" r="6.0"/><circle cx="411.0" cy="142.8" r="6.2"/><circle cx="436.6" cy="132.1" r="7.5"/><circle cx="462.3" cy="126.2" r="8.6"/><circle cx="458.4" cy="152.1" r="7.5"/><circle cx="411.0" cy="209.7" r="3.7"/><circle cx="416.9" cy="217.5" r="3.7"/><circle cx="441.4" cy="214.0" r="4.8"/><circle cx="463.4" cy="215.3" r="5.8"/><circle cx="440.7" cy="238.9" r="4.2"/><circle cx="434.6" cy="252.2" r="3.7"/><circle cx="436.6" cy="261.7" r="3.6"/><circle cx="444.2" cy="270.0" r="3.9"/><circle cx="442.4" cy="280.4" r="3.7"/><circle cx="447.6" cy="289.9" r="3.9"/><circle cx="455.9" cy="300.0" r="4.3"/><circle cx="490.4" cy="313.0" r="6.2"/><circle cx="591.4" cy="340.1" r="11.5"/><circle cx="555.4" cy="353.1" r="9.8"/><circle cx="526.9" cy="363.6" r="8.5"/><circle cx="550.9" cy="389.2" r="10.1"/><circle cx="529.9" cy="399.9" r="9.3"/><circle cx="510.3" cy="409.0" r="8.6"/><circle cx="454.0" cy="393.6" r="5.6"/><circle cx="422.2" cy="386.2" r="4.0"/><circle cx="440.1" cy="413.9" r="5.6"/><circle cx="436.9" cy="427.8" r="6.0"/><circle cx="407.7" cy="415.4" r="4.5"/><circle cx="404.3" cy="428.1" r="4.8"/><circle cx="397.3" cy="437.8" r="5.0"/><circle cx="422.6" cy="501.6" r="8.5"/><circle cx="440.2" cy="570.6" r="12.1"/><circle cx="414.9" cy="564.5" r="11.2"/><circle cx="399.9" cy="581.1" r="11.8"/><circle cx="364.2" cy="529.0" r="8.6"/><circle cx="334.8" cy="467.7" r="5.2"/><circle cx="327.0" cy="496.3" r="6.6"/><circle cx="316.0" cy="533.8" r="8.4"/><circle cx="300.0" cy="585.5" r="11.1"/><circle cx="278.5" cy="614.5" r="12.7"/><circle cx="253.5" cy="638.7" r="14.0"/><circle cx="228.0" cy="646.3" r="14.7"/><circle cx="214.9" cy="603.9" r="12.7"/><circle cx="189.8" cy="610.0" r="13.4"/><circle cx="188.8" cy="556.0" r="10.8"/><circle cx="225.0" cy="444.7" r="4.7"/><circle cx="225.8" cy="422.0" r="3.7"/><circle cx="212.1" cy="424.5" r="4.2"/><circle cx="204.0" cy="418.0" r="4.2"/><circle cx="190.5" cy="417.2" r="4.6"/><circle cx="132.3" cy="456.7" r="8.2"/><circle cx="107.3" cy="456.8" r="9.2"/><circle cx="122.7" cy="425.2" r="7.5"/><circle cx="163.8" cy="382.8" r="4.5"/><circle cx="158.7" cy="373.2" r="4.5"/><circle cx="134.1" cy="372.1" r="5.7"/><circle cx="107.6" cy="368.4" r="6.9"/><circle cx="72.2" cy="363.8" r="8.6"/><circle cx="38.9" cy="354.2" r="10.1"/><circle cx="17.5" cy="338.8" r="11.1"/><circle cx="38.1" cy="317.9" r="9.9"/><circle cx="44.9" cy="300.0" r="9.5"/><circle cx="46.4" cy="282.7" r="9.5"/><circle cx="74.2" cy="269.0" r="8.1"/><circle cx="70.0" cy="252.2" r="8.5"/><circle cx="94.7" cy="242.5" r="7.3"/><circle cx="109.4" cy="232.2" r="6.8"/><circle cx="140.3" cy="230.6" r="5.3"/><circle cx="141.4" cy="217.8" r="5.5"/><circle cx="84.5" cy="168.9" r="9.4"/><circle cx="96.3" cy="156.2" r="9.2"/><circle cx="64.9" cy="108.7" r="12.0"/><circle cx="91.1" cy="104.9" r="11.1"/><circle cx="69.3" cy="53.0" r="13.8"/><circle cx="124.9" cy="84.7" r="10.7"/><circle cx="132.0" cy="62.0" r="11.4"/><circle cx="181.2" cy="104.7" r="8.1"/><circle cx="198.8" cy="104.7" r="7.7"/><circle cx="224.5" cy="126.2" r="6.1"/><circle cx="243.2" cy="140.1" r="5.1"/><circle cx="255.1" cy="139.7" r="4.9"/><circle cx="268.9" cy="150.5" r="4.2"/><circle cx="277.0" cy="132.9" r="5.0"/><circle cx="286.9" cy="109.0" r="6.2"/></svg><h1 class="giant" data-fit="1">Daily Nothing</h1></div>
+<div class="ink b" aria-hidden="true"><svg viewBox="-20 -20 640 640" role="img" aria-label="One dot for each logged day, further out and bigger when PM2.5 was higher"><circle cx="300" cy="300" r="100" fill="#d9572b"/><circle cx="300" cy="300" r="322" fill="none" stroke="currentColor" stroke-dasharray="3 9"/><circle cx="300.0" cy="79.8" r="7.7"/><circle cx="314.9" cy="82.8" r="7.6"/><circle cx="329.2" cy="87.5" r="7.4"/><circle cx="337.5" cy="119.8" r="5.8"/><circle cx="349.1" cy="124.9" r="5.7"/><circle cx="358.1" cy="136.5" r="5.3"/><circle cx="367.5" cy="144.7" r="5.1"/><circle cx="379.4" cy="146.8" r="5.2"/><circle cx="397.8" cy="139.2" r="6.0"/><circle cx="411.0" cy="142.8" r="6.2"/><circle cx="436.6" cy="132.1" r="7.5"/><circle cx="462.3" cy="126.2" r="8.6"/><circle cx="458.4" cy="152.1" r="7.5"/><circle cx="411.0" cy="209.7" r="3.7"/><circle cx="416.9" cy="217.5" r="3.7"/><circle cx="441.4" cy="214.0" r="4.8"/><circle cx="463.4" cy="215.3" r="5.8"/><circle cx="440.7" cy="238.9" r="4.2"/><circle cx="434.6" cy="252.2" r="3.7"/><circle cx="436.6" cy="261.7" r="3.6"/><circle cx="444.2" cy="270.0" r="3.9"/><circle cx="442.4" cy="280.4" r="3.7"/><circle cx="447.6" cy="289.9" r="3.9"/><circle cx="455.9" cy="300.0" r="4.3"/><circle cx="490.4" cy="313.0" r="6.2"/><circle cx="591.4" cy="340.1" r="11.5"/><circle cx="555.4" cy="353.1" r="9.8"/><circle cx="526.9" cy="363.6" r="8.5"/><circle cx="550.9" cy="389.2" r="10.1"/><circle cx="529.9" cy="399.9" r="9.3"/><circle cx="510.3" cy="409.0" r="8.6"/><circle cx="454.0" cy="393.6" r="5.6"/><circle cx="422.2" cy="386.2" r="4.0"/><circle cx="440.1" cy="413.9" r="5.6"/><circle cx="436.9" cy="427.8" r="6.0"/><circle cx="407.7" cy="415.4" r="4.5"/><circle cx="404.3" cy="428.1" r="4.8"/><circle cx="397.3" cy="437.8" r="5.0"/><circle cx="422.6" cy="501.6" r="8.5"/><circle cx="440.2" cy="570.6" r="12.1"/><circle cx="414.9" cy="564.5" r="11.2"/><circle cx="399.9" cy="581.1" r="11.8"/><circle cx="364.2" cy="529.0" r="8.6"/><circle cx="334.8" cy="467.7" r="5.2"/><circle cx="327.0" cy="496.3" r="6.6"/><circle cx="316.0" cy="533.8" r="8.4"/><circle cx="300.0" cy="585.5" r="11.1"/><circle cx="278.5" cy="614.5" r="12.7"/><circle cx="253.5" cy="638.7" r="14.0"/><circle cx="228.0" cy="646.3" r="14.7"/><circle cx="214.9" cy="603.9" r="12.7"/><circle cx="189.8" cy="610.0" r="13.4"/><circle cx="188.8" cy="556.0" r="10.8"/><circle cx="225.0" cy="444.7" r="4.7"/><circle cx="225.8" cy="422.0" r="3.7"/><circle cx="212.1" cy="424.5" r="4.2"/><circle cx="204.0" cy="418.0" r="4.2"/><circle cx="190.5" cy="417.2" r="4.6"/><circle cx="132.3" cy="456.7" r="8.2"/><circle cx="107.3" cy="456.8" r="9.2"/><circle cx="122.7" cy="425.2" r="7.5"/><circle cx="163.8" cy="382.8" r="4.5"/><circle cx="158.7" cy="373.2" r="4.5"/><circle cx="134.1" cy="372.1" r="5.7"/><circle cx="107.6" cy="368.4" r="6.9"/><circle cx="72.2" cy="363.8" r="8.6"/><circle cx="38.9" cy="354.2" r="10.1"/><circle cx="17.5" cy="338.8" r="11.1"/><circle cx="38.1" cy="317.9" r="9.9"/><circle cx="44.9" cy="300.0" r="9.5"/><circle cx="46.4" cy="282.7" r="9.5"/><circle cx="74.2" cy="269.0" r="8.1"/><circle cx="70.0" cy="252.2" r="8.5"/><circle cx="94.7" cy="242.5" r="7.3"/><circle cx="109.4" cy="232.2" r="6.8"/><circle cx="140.3" cy="230.6" r="5.3"/><circle cx="141.4" cy="217.8" r="5.5"/><circle cx="84.5" cy="168.9" r="9.4"/><circle cx="96.3" cy="156.2" r="9.2"/><circle cx="64.9" cy="108.7" r="12.0"/><circle cx="91.1" cy="104.9" r="11.1"/><circle cx="69.3" cy="53.0" r="13.8"/><circle cx="124.9" cy="84.7" r="10.7"/><circle cx="132.0" cy="62.0" r="11.4"/><circle cx="181.2" cy="104.7" r="8.1"/><circle cx="198.8" cy="104.7" r="7.7"/><circle cx="224.5" cy="126.2" r="6.1"/><circle cx="243.2" cy="140.1" r="5.1"/><circle cx="255.1" cy="139.7" r="4.9"/><circle cx="268.9" cy="150.5" r="4.2"/><circle cx="277.0" cy="132.9" r="5.0"/><circle cx="286.9" cy="109.0" r="6.2"/></svg><div class="giant" data-fit="1">Daily Nothing</div></div>
+<p class="corner tl mono">Chennai air, logged daily</p>
+<p class="corner tr mono">Kavin J S</p>
+<p class="corner bl mono">One dot per day · scroll ↓</p>
+</header>
+<main>
+<section class="sec dark"><h2 class="giant" data-fit=".9">The log</h2><p class="lead">This repo used to make random empty commits. Now it does one small useful thing: every morning it logs the previous day's average air quality in Chennai.</p><p class="note">The numbers are model estimates for the area around central Chennai, not readings from a monitoring station. The daily commits are automated, even though they carry my name.</p></section><section class="sec light" id="chart-sec"><h2 class="giant" data-fit=".9">Chart</h2><div class="row mono" style="margin:0 0 30px" role="group" aria-label="Reading"><button class="pill" data-k="1" aria-pressed="true">PM2.5</button><button class="pill" data-k="2" aria-pressed="false">PM10</button></div>
+<div class="nums" aria-live="polite"><div><b id="latest">…</b><span class="mono" id="latestd">latest day</span></div><div><b id="avg">…</b><span class="mono">average, µg/m³</span></div><div><b id="max">…</b><span class="mono" id="maxd">highest</span></div><div><b id="over">…</b><span class="mono" id="overl">days above 60</span></div></div>
+<p class="mono" id="pick">Point at or tap a bar to read a day</p><svg id="chart" viewBox="0 0 900 320" preserveAspectRatio="none" role="img" aria-label="Daily averages"></svg><p class="mono ends"><span id="from"></span><span id="to"></span></p><p class="note" id="src">Loading…</p><p class="note" id="lim">Dashed line: India's 24-hour PM2.5 limit, 60 µg/m³.</p></section><section class="sec dark"><h2 class="giant" data-fit=".9">How</h2><ul class="list"><li><h3>Schedule</h3><p>GitHub Actions runs the script once a day, at 07:07 IST as scheduled. It commits only when there is a new reading.</p></li><li><h3>Average</h3><p>Hourly PM2.5 and PM10 are averaged by day. Only days with all 24 hours of both readings count.</p></li><li><h3>Gaps</h3><p>Each run asks for the past 92 days, so a missed run is filled by the next one. Days already logged are never rewritten.</p></li><li><h3>Draw</h3><p>The same standard-library script redraws the light and dark charts and the latest line in the README.</p></li><li><h3>Check</h3><p><code>--check</code> tests the averaging and chart code before every run.</p></li></ul></section><section class="sec light"><h2 class="giant" data-fit=".9">Run it</h2><pre>git clone https://github.com/Kavin-JS/Daily-Nothing
+cd Daily-Nothing
+python3 scripts/update.py</pre><p class="note">Python 3.10 or newer, nothing to install. Air quality data by <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a>, based on CAMS forecasts from the Copernicus Atmosphere Monitoring Service, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I average the hourly values by day.</p></section>
+<section class="sec dark" id="links">
+<h2 class="giant" data-fit="1">Code</h2>
+<div class="row mono"><a class="pill solid" href="https://github.com/Kavin-JS/Daily-Nothing">Repository ↗</a><a class="pill" href="https://kavinjs.me">Portfolio ↗</a><a class="pill" href="#top">Back to top ↑</a></div>
+</section>
+</main>
+<script>
+function fit(){document.querySelectorAll('[data-fit]').forEach(e=>{const box=e.closest('.sec,.poster'),room=(box.clientWidth-2*parseFloat(getComputedStyle(box).paddingLeft||0)||box.clientWidth*.88)*e.dataset.fit;
+const w=box.classList.contains('poster')?box.clientWidth*.86:room;e.style.fontSize='100px';e.style.fontSize=Math.min(100*w/e.offsetWidth,innerHeight*(box.classList.contains('poster')?.2:.17))+'px'})}
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function move(){const p=document.querySelector('.poster'),t=still.matches?0:Math.max(0,Math.min(1,(scrollY-20)/(innerHeight*.7)));p.style.setProperty('--d',t*Math.hypot(p.offsetWidth,p.offsetHeight)+'px')}
+document.fonts.ready.then(fit);addEventListener('resize',fit);addEventListener('scroll',move,{passive:true});fit();move();
+</script>
+<script>
+let rows=[],k=1;
+const $=id=>document.getElementById(id),nice=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),day=d=>Date.parse(d)/864e5;
+const parse=t=>{const r=t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r[0])&&isFinite(+r[1])&&isFinite(+r[2])).slice(-90);if(!r.length)throw Error('empty');return r};
+function draw(){
+ const v=rows.map(r=>+r[k]),top=Math.max(k==1?75:0,Math.max(...v)*1.1),first=day(rows[0][0]),n=day(rows.at(-1)[0])-first+1,w=900/n,name=k==1?'PM2.5':'PM10';
+ $('chart').innerHTML=rows.map(r=>{const x=(day(r[0])-first)*w,h=r[k]/top*320;return `<rect x="${x+w*.1}" y="${320-h}" width="${w*.8}" height="${h}"/><rect class="hit" x="${x}" y="0" width="${w}" height="320"/>`}).join('')+(k==1?`<line x1="0" x2="900" y1="${320-60/top*320}" y2="${320-60/top*320}" stroke-dasharray="8 6"/>`:'');
+ $('chart').setAttribute('aria-label',`Daily average ${name} in Chennai, ${nice(rows[0][0])} to ${nice(rows.at(-1)[0])}`);
+ $('latest').textContent=v.at(-1).toFixed(1);$('latestd').textContent=name+' on '+nice(rows.at(-1)[0]);
+ $('avg').textContent=(v.reduce((a,b)=>a+b)/v.length).toFixed(1);
+ const m=Math.max(...v);$('max').textContent=m.toFixed(1);$('maxd').textContent='highest, '+nice(rows[v.indexOf(m)][0]);
+ $('over').textContent=k==1?v.filter(x=>x>60).length:v.length;$('overl').textContent=k==1?'days above 60':'days shown';
+ $('lim').hidden=k!=1;$('from').textContent=nice(rows[0][0]);$('to').textContent=nice(rows.at(-1)[0]);
+}
+function pick(e){const h=e.target;if(!h.classList?.contains('hit'))return;const i=[...$('chart').querySelectorAll('.hit')].indexOf(h),r=rows[i];$('chart').querySelector('.on')?.classList.remove('on');h.previousElementSibling.classList.add('on');$('pick').textContent=`${nice(r[0])}: PM2.5 ${r[1]}, PM10 ${r[2]} µg/m³`}
+$('chart').onpointermove=$('chart').onpointerdown=pick;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));rows.length&&draw()});
+const get=u=>fetch(u,{signal:AbortSignal.timeout(6000)}).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(parse);
+get('https://raw.githubusercontent.com/Kavin-JS/Daily-Nothing/main/data/chennai.csv').then(r=>[r,'Read just now from data/chennai.csv in the repository.'])
+.catch(()=>get('chennai.csv').then(r=>[r,'Could not reach GitHub, so this is the copy saved with the page.']))
+.then(([r,s])=>{rows=r;$('src').textContent=s;draw()}).catch(()=>$('src').textContent='Could not load the data.');
+</script>
+</body>
+</html>
