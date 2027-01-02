@@ -2,7 +2,7 @@
 
 This repo used to make random empty commits. Now it does one small useful thing: every morning it logs the previous day's average air quality in Chennai.
 
-<!-- latest -->**31 December 2026:** PM2.5 19.2 µg/m³, PM10 24.9 µg/m³<!-- /latest -->
+<!-- latest -->**01 January 2027:** PM2.5 56.2 µg/m³, PM10 64.6 µg/m³<!-- /latest -->
 
 <p align="center">
   <picture>
